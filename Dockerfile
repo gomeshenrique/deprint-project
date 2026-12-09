@@ -5,11 +5,14 @@ FROM node:22-alpine3.19 AS base
 # Instalar dependências do sistema apenas uma vez
 RUN apk add --no-cache libc6-compat
 
-# Atualizar corepack para versão mais recente (resolve problemas de assinatura)
-# Depois habilitar e preparar pnpm
-RUN npm install -g corepack@latest && \
+# corepack 0.34.6 é a última linha que ainda roda no Node 22.12 desta imagem
+# (0.35+ exige Node ^22.22.2) e já inclui as chaves de assinatura atualizadas.
+# pnpm fica na 9.15.9, a mesma do mise.toml e do lockfileVersion 9.0.
+# pnpm 11+ ignora "pnpm.overrides" no package.json; com pnpm@latest (12.x)
+# o install --frozen-lockfile falha com ERR_PNPM_LOCKFILE_CONFIG_MISMATCH.
+RUN npm install -g corepack@0.34.6 && \
     corepack enable && \
-    corepack prepare pnpm@latest --activate
+    corepack prepare pnpm@9.15.9 --activate
 
 # Stage 1: Builder
 FROM base AS builder
