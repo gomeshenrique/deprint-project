@@ -36,7 +36,6 @@ Uma landing page moderna e responsiva para a deprint, empresa especializada em s
 ### Funcionalidades Avançadas
 - **[Next Themes](https://github.com/pacocoursey/next-themes)** - Gerenciamento de temas
 - **[React Hook Form](https://react-hook-form.com/)** - Formulários performáticos
-- **[Zod](https://zod.dev/)** - Validação de esquemas TypeScript
 - **[Framer Motion](https://www.framer.com/motion/)** - Animações fluidas
 
 ### Ferramentas de Desenvolvimento
