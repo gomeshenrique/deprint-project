@@ -1,44 +1,42 @@
-import { BannerCarouselContent } from "@/components/banner-carousel-content";
-import type { Banner, StrapiResponse } from "@/lib/types";
+import Image from "next/image";
+import { SwiperCarousel } from "@/components/ui/swiper-carousel";
 
-async function fetchBanners(): Promise<StrapiResponse<Banner> | null> {
-  const baseUrl =
-    process.env.NODE_ENV === "development"
-      ? process.env.NEXT_PUBLIC_STRAPI_BASE_URL
-      : process.env.STRAPI_BASE_URL;
-  const apiKey = process.env.STRAPI_KEY || "";
+const banners = [
+  {
+    src: "/banner_1.png",
+    alt: "Enviamos para todo o Brasil. Seja um revendedor Deprint. WhatsApp 21 97294-4994",
+  },
+  {
+    src: "/banner_2.png",
+    alt: "Adesivos, banners e lonas com produção em 24 horas. Deprint",
+  },
+  {
+    src: "/banner_3.png",
+    alt: "Alunos e professores: imprima seu material didático com a Deprint. Produção em 24 horas",
+  },
+] as const;
 
-  if (!baseUrl || !apiKey) {
-    console.warn("Strapi URL or API Key not configured");
-    return null;
-  }
-
-  try {
-    const response = await fetch(
-      `${baseUrl}/api/banners?fields=order&populate=[image_desk][fields][0]=name&populate[image_desk][fields][1]=url&populate[image_desk][fields][2]=width&populate[image_desk][fields][3]=height&populate[image_desk][fields][4]=alternativeText&populate=[image_mobile][fields][0]=name&populate[image_mobile][fields][1]=url&populate[image_mobile][fields][2]=width&populate[image_mobile][fields][3]=height&populate[image_mobile][fields][4]=alternativeText&sort=order:asc`,
-      {
-        headers: {
-          Authorization: `bearer ${apiKey}`,
-        },
-        next: { revalidate: 3600 }, // Cache por 1 hora (3600 segundos)
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch banners: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-
-    return data;
-  } catch (error) {
-    console.error("Error fetching banners:", error);
-    return null;
-  }
-}
-
-export async function BannerCarousel() {
-  const banners = await fetchBanners();
-
-  return <BannerCarouselContent banners={banners} />;
+export function BannerCarousel() {
+  return (
+    <div className="relative w-full overflow-hidden mt-16 lg:mt-20">
+      <SwiperCarousel loop={banners.length > 1}>
+        {banners.map((banner, index) => (
+          <div
+            key={banner.src}
+            className="relative w-full h-[320px] flex items-center justify-center"
+          >
+            <Image
+              src={banner.src}
+              alt={banner.alt}
+              width={1440}
+              height={320}
+              className="object-contain max-w-full max-h-full"
+              priority={index === 0}
+              sizes="100vw"
+            />
+          </div>
+        ))}
+      </SwiperCarousel>
+    </div>
+  );
 }
