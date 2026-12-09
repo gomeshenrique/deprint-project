@@ -1,6 +1,6 @@
 # Multi-stage build otimizado para Next.js 15 com standalone output
 # Base image com versão específica para reprodutibilidade
-FROM node:22-alpine3.19 AS base
+FROM node:22-alpine AS base
 
 # Instalar dependências do sistema apenas uma vez
 RUN apk add --no-cache libc6-compat
